@@ -1,0 +1,16 @@
+{
+	"name": "datalake",
+	"type": "Microsoft.Synapse/workspaces/linkedservices",
+	"properties": {
+		"type": "AzureBlobFS",
+		"connectVia": {
+			"referenceName": "AutoResolveIntegrationRuntime",
+			"type": "IntegrationRuntimeReference"
+		},
+		"typeProperties": {
+			"url": "https://<storage-account-name>.dfs.core.windows.net"
+		},
+		"annotations": [],
+		"description": "ADLS Gen2 data lake that the SharePoint List data is written to"
+	}
+}

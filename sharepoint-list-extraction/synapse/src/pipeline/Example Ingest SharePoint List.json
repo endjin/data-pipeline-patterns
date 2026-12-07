@@ -1,0 +1,94 @@
+{
+	"name": "Example Ingest SharePoint List",
+	"properties": {
+		"activities": [
+			{
+				"name": "Fix current timestamp",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "SnapshotTime",
+					"value": {
+						"value": "@utcnow('yyyyMMddTHHmmssZ')",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "Copy SharePoint List to Data Lake",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "Fix current timestamp",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "Copy SharePoint List to Data Lake",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"SharePointListName": "My List",
+						"SharePointTenantFqdn": "contoso.sharepoint.com",
+						"SharePointSiteName": "my-site",
+						"LakeFileSystem": "bronze",
+						"LakeFilePath": {
+							"value": "my_use_case/data_source=sharepoint/data_type=my_list/snapshot_time=@{variables('SnapshotTime')}",
+							"type": "Expression"
+						},
+						"LakeFileName": "my_list.jsonl"
+					}
+				}
+			},
+			{
+				"name": "Return SnapshotTime",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "Copy SharePoint List to Data Lake",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "pipelineReturnValue",
+					"value": [
+						{
+							"key": "SnapshotTime",
+							"value": {
+								"type": "Expression",
+								"content": "@variables('SnapshotTime')"
+							}
+						}
+					],
+					"setSystemVariable": true
+				}
+			}
+		],
+		"variables": {
+			"SnapshotTime": {
+				"type": "String"
+			}
+		},
+		"annotations": []
+	}
+}

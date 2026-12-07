@@ -1,0 +1,25 @@
+{
+	"name": "sharepoint_site",
+	"properties": {
+		"parameters": {
+			"SharePointTenantFqdn": {
+				"type": "String"
+			},
+			"SharePointSiteName": {
+				"type": "String"
+			}
+		},
+		"annotations": [],
+		"type": "RestService",
+		"typeProperties": {
+			"url": "@{concat('https://graph.microsoft.com/v1.0/sites/', linkedService().SharePointTenantFqdn, ':/sites/', linkedService().SharePointSiteName, ':/')}",
+			"enableServerCertificateValidation": true,
+			"authenticationType": "ManagedServiceIdentity",
+			"aadResourceId": "https://graph.microsoft.com"
+		},
+		"connectVia": {
+			"referenceName": "AutoResolveIntegrationRuntime",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

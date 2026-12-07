@@ -1,0 +1,15 @@
+{
+	"name": "Copy SharePoint List to Data Lake",
+	"description": "Copies all items in a SharePoint List to a JSON Lines file in an ADLS Gen2 data lake, using the Microsoft Graph API and managed identity authentication.",
+	"image": "<svg width=\"400px\" height=\"240px\" viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display: block; width: 400px; height: 240px;\"><rect x=\"100.5\" y=\"85.5\" width=\"200\" height=\"70\" rx=\"2\" fill=\"#ffffff\" stroke=\"#d1d1d1\"/><rect x=\"101\" y=\"86\" width=\"199\" height=\"24\" fill=\"#e6e6e6\"/><text x=\"108\" y=\"103\" style=\"font: 12px Segoe UI\" fill=\"#000000\">Copy data</text><text x=\"108\" y=\"137\" style=\"font: 13px Segoe UI\" fill=\"#000000\">Copy List to Data Lake</text></svg>",
+	"icons": [
+		"Copy"
+	],
+	"author": "endjin",
+	"annotations": [],
+	"services": [
+		"RestService",
+		"AzureBlobFS"
+	],
+	"categories": []
+}
