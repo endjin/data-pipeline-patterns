@@ -91,15 +91,23 @@ New-MgServicePrincipalAppRoleAssignment `
     }
 
 # 2. Grant 'read' access to the site (once per site)
-New-MgSitePermission `
-    -SiteId "${sharePointTenantFqdn}:/sites/${sharePointSiteName}:" `
-    -Roles "read" `
-    -GrantedToIdentities @{
-        Application = @{
+#    NOTE: Uses the 'grantedToV2' property, as Graph now rejects the deprecated
+#          'grantedToIdentities' property with a '400 Invalid request' error
+$site = Get-MgSite -SiteId "${sharePointTenantFqdn}:/sites/${sharePointSiteName}:"
+$body = @{
+    roles       = @("read")
+    grantedToV2 = @{
+        application = @{
             id          = $servicePrincipal.AppId
             displayName = $servicePrincipal.DisplayName
         }
     }
+}
+Invoke-MgGraphRequest `
+    -Method POST `
+    -Uri "v1.0/sites/$($site.Id)/permissions" `
+    -Body ($body | ConvertTo-Json -Depth 5) `
+    -ContentType "application/json"
 ```
 
 ### Data lake permissions
