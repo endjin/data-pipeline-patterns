@@ -58,7 +58,12 @@ The workspace's managed identity needs:
 1. The `Sites.Selected` Microsoft Graph application permission, which allows access to be [granted on a site-by-site basis](https://devblogs.microsoft.com/microsoft365dev/controlling-app-access-on-specific-sharepoint-site-collections/).
 1. The `read` role on each site it will extract from.
 
-Neither can be granted through the SharePoint user interface. The following uses the [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/powershell/microsoftgraph/installation) and must be run by someone able to consent to the scopes requested by `Connect-MgGraph`:
+Neither can be granted through the SharePoint user interface. The following uses the [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/powershell/microsoftgraph/installation). As well as being able to consent to the scopes requested by `Connect-MgGraph`, the person running it needs these Microsoft Entra roles to be active:
+
+- Step 1: [Privileged Role Administrator](https://learn.microsoft.com/graph/api/serviceprincipal-post-approleassignments#permissions) (or Global Administrator), which is the least privileged role that can grant Microsoft Graph app roles.
+- Step 2: [SharePoint Administrator](https://learn.microsoft.com/graph/api/site-post-permissions#permissions) (or higher), and they must also be a member of the target site.
+
+The two steps can be run by different people.
 
 ```powershell
 $tenantId             = "<entra-tenant-id>"
