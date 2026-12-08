@@ -99,6 +99,9 @@
 						]
 					}
 				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
 				"parameters": {
 					"SharePointListName": {
 						"type": "String"
