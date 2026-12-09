@@ -1,0 +1,39 @@
+{
+	"name": "sharepoint_list_rest",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "sharepoint_site",
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"SharePointTenantFqdn": {
+					"value": "@dataset().SharePointTenantFqdn",
+					"type": "Expression"
+				},
+				"SharePointSiteName": {
+					"value": "@dataset().SharePointSiteName",
+					"type": "Expression"
+				}
+			}
+		},
+		"parameters": {
+			"ListName": {
+				"type": "String"
+			},
+			"SharePointTenantFqdn": {
+				"type": "String"
+			},
+			"SharePointSiteName": {
+				"type": "String"
+			}
+		},
+		"annotations": [],
+		"type": "RestResource",
+		"typeProperties": {
+			"relativeUrl": {
+				"value": "@concat('lists/', dataset().ListName, '/items?$expand=fields')",
+				"type": "Expression"
+			}
+		},
+		"schema": []
+	}
+}
